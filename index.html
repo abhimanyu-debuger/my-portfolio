@@ -14,6 +14,9 @@
   document.documentElement.dataset.theme = t;
 })();
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 :root{--bg:#fff;--soft:#f6f7f9;--text:#1c2430;--muted:#5a6574;--line:#e1e5ea;--accent:#1f4e8c;color-scheme:light}
 :root[data-theme="dark"]{--bg:#161a20;--soft:#1e232b;--text:#e4e7ec;--muted:#a3adba;--line:#303743;--accent:#8fb4e3;color-scheme:dark}
@@ -50,6 +53,37 @@ dd{color:var(--muted)}
 footer{border-top:1px solid var(--line);padding-top:1.5rem;padding-bottom:2rem}
 @media(max-width:560px){dl{grid-template-columns:1fr;gap:.2rem}dd{margin-bottom:.6rem}h1{font-size:1.8rem}nav strong{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Style layer */
+:root{--band:#14293f;--band-text:#f3f6fa;--band-muted:#b9c6d6;--gold:#a8813a}
+:root[data-theme="dark"]{--band:#0f1d2e;--gold:#c9a463}
+body{font-family:"Source Sans 3","Segoe UI",Arial,sans-serif;font-size:1.05rem}
+h1,h2,h3,nav strong{font-family:"Source Serif 4",Georgia,serif}
+.wrap{max-width:980px}
+.intro{max-width:none;padding:4.5rem max(1.25rem,calc((100% - 940px)/2));background:var(--band);color:var(--band-text);border-bottom:4px solid var(--gold)}
+.intro h1{font-size:clamp(2rem,5vw,3rem);max-width:20ch}
+.intro p{color:var(--band-muted);font-size:1.15rem}
+.intro a{color:var(--band-text);border:1px solid #ffffff40;border-radius:4px;padding:.4rem .9rem;text-decoration:none;overflow-wrap:anywhere}
+.intro a:hover{border-color:var(--gold);background:#ffffff12}
+.intro a:focus-visible{outline-color:var(--band-text)}
+section{border-top:0;padding-top:3rem;padding-bottom:3rem}
+section:nth-of-type(even){background:var(--soft)}
+section:nth-of-type(even) .card{background:var(--bg)}
+section>.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:1rem 2rem;align-content:start}
+section>.wrap>*{grid-column:2}
+section>.wrap>h2{grid-column:1;grid-row:1 / span 4;font-size:1.5rem;margin:0;align-self:start}
+h2::after{content:"";display:block;width:40px;height:3px;background:var(--gold);margin-top:.5rem}
+#experience article{border-left:2px solid var(--line);padding-left:1.25rem;margin:0;position:relative;padding-bottom:1rem}
+#experience article::before{content:"";position:absolute;left:-6px;top:.45rem;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.card{border-top:3px solid var(--accent)}
+@media(max-width:720px){section>.wrap{grid-template-columns:minmax(0,1fr)}section>.wrap>*,section>.wrap>h2{grid-column:1;grid-row:auto}.intro{padding-top:3rem;padding-bottom:3rem}}
+h2 i,dt i{color:var(--gold);width:1.5em;text-align:center;margin-right:.2rem}
+.badge{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--accent);color:var(--bg);margin-bottom:.8rem}
+.card{border-radius:12px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.intro{background:linear-gradient(135deg,var(--band),#24466b)}
+.intro a i{margin-right:.3rem}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -71,26 +105,26 @@ footer{border-top:1px solid var(--line);padding-top:1.5rem;padding-bottom:2rem}
     <h1>Software engineer building business systems for manufacturing</h1>
     <p>I develop internal portals, SAP S/4HANA integrations, dashboards and automation with PHP, Python and SQL. Based in Bhilai, India.</p>
     <div class="links">
-      <a href="mailto:abhimanyubanerjee30@gmail.com">abhimanyubanerjee30@gmail.com</a>
-      <a href="tel:+919752014643">+91 9752014643</a>
-      <a href="https://linkedin.com/in/abhimanyu-banerjee" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/abhimanyu-debuger" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:abhimanyubanerjee30@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> abhimanyubanerjee30@gmail.com</a>
+      <a href="tel:+919752014643"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 9752014643</a>
+      <a href="https://linkedin.com/in/abhimanyu-banerjee" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+      <a href="https://github.com/abhimanyu-debuger" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
     </div>
   </div>
 
   <section id="skills"><div class="wrap">
-    <h2>Technical skills</h2>
+    <h2><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Technical skills</h2>
     <dl>
-      <dt>Development</dt><dd>PHP, Laravel, Python, JavaScript, React.js, Selenium</dd>
-      <dt>Databases</dt><dd>MySQL, Microsoft SQL Server</dd>
-      <dt>Reporting</dt><dd>Power BI (DAX), Looker Studio, Excel (Power Query, VBA), Google Sheets</dd>
-      <dt>Data and AI</dt><dd>Pandas, NumPy, Scikit-learn, Graph RAG, LangChain</dd>
-      <dt>Tools and enterprise</dt><dd>Git, GitHub, NGINX, Google Cloud Platform, Apps Script, SAP S/4HANA OData APIs</dd>
+      <dt><i class="fa-solid fa-code" aria-hidden="true"></i> Development</dt><dd>PHP, Laravel, Python, JavaScript, React.js, Selenium</dd>
+      <dt><i class="fa-solid fa-database" aria-hidden="true"></i> Databases</dt><dd>MySQL, Microsoft SQL Server</dd>
+      <dt><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Reporting</dt><dd>Power BI (DAX), Looker Studio, Excel (Power Query, VBA), Google Sheets</dd>
+      <dt><i class="fa-solid fa-brain" aria-hidden="true"></i> Data and AI</dt><dd>Pandas, NumPy, Scikit-learn, Graph RAG, LangChain</dd>
+      <dt><i class="fa-solid fa-server" aria-hidden="true"></i> Tools and enterprise</dt><dd>Git, GitHub, NGINX, Google Cloud Platform, Apps Script, SAP S/4HANA OData APIs</dd>
     </dl>
   </div></section>
 
   <section id="experience"><div class="wrap">
-    <h2>Work experience</h2>
+    <h2><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Work experience</h2>
     <article>
       <h3>Software Engineer, Simplex Engineering &amp; Foundry Works</h3>
       <div class="meta">May 2025 to present, Bhilai</div>
@@ -120,26 +154,26 @@ footer{border-top:1px solid var(--line);padding-top:1.5rem;padding-bottom:2rem}
   </div></section>
 
   <section id="projects"><div class="wrap">
-    <h2>Projects</h2>
+    <h2><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Projects</h2>
     <div class="grid">
-      <article class="card"><h3>Internal business portal</h3><p>HR, quality and project management workflows connected to SAP S/4HANA.</p><div class="meta">Laravel, React.js, MySQL, OData</div></article>
-      <article class="card"><h3>Production dashboards</h3><p>Planned vs actual tonnage and production order tracking.</p><div class="meta">Power BI, DAX, Power Query</div></article>
-      <article class="card"><h3>PAST threat analysis</h3><p>Research on threats to critical infrastructure, including EV charging stations.</p><div class="meta">Python, Selenium, Graph RAG</div></article>
-      <article class="card"><h3>IT help desk and assets</h3><p>Intranet ticketing, asset records and employee chat.</p><div class="meta">PHP, MySQL</div></article>
+      <article class="card"><h3><i class="fa-solid fa-building badge" aria-hidden="true"></i>Internal business portal</h3><p>HR, quality and project management workflows connected to SAP S/4HANA.</p><div class="meta">Laravel, React.js, MySQL, OData</div></article>
+      <article class="card"><h3><i class="fa-solid fa-chart-line badge" aria-hidden="true"></i>Production dashboards</h3><p>Planned vs actual tonnage and production order tracking.</p><div class="meta">Power BI, DAX, Power Query</div></article>
+      <article class="card"><h3><i class="fa-solid fa-shield-halved badge" aria-hidden="true"></i>PAST threat analysis</h3><p>Research on threats to critical infrastructure, including EV charging stations.</p><div class="meta">Python, Selenium, Graph RAG</div></article>
+      <article class="card"><h3><i class="fa-solid fa-headset badge" aria-hidden="true"></i>IT help desk and assets</h3><p>Intranet ticketing, asset records and employee chat.</p><div class="meta">PHP, MySQL</div></article>
     </div>
   </div></section>
 
   <section id="certifications"><div class="wrap">
-    <h2>Certifications</h2>
+    <h2><i class="fa-solid fa-certificate" aria-hidden="true"></i> Certifications</h2>
     <!-- Replace the placeholders with your real certificates -->
     <div class="grid">
-      <article class="card"><h3>[Certificate name]</h3><p>[Issuing organization], [Year]</p><a href="#certifications">View certificate</a></article>
-      <article class="card"><h3>[Certificate name]</h3><p>[Issuing organization], [Year]</p><a href="#certifications">View certificate</a></article>
+      <article class="card"><h3><i class="fa-solid fa-award badge" aria-hidden="true"></i>[Certificate name]</h3><p>[Issuing organization], [Year]</p><a href="#certifications">View certificate</a></article>
+      <article class="card"><h3><i class="fa-solid fa-award badge" aria-hidden="true"></i>[Certificate name]</h3><p>[Issuing organization], [Year]</p><a href="#certifications">View certificate</a></article>
     </div>
   </div></section>
 
   <section id="education"><div class="wrap">
-    <h2>Education</h2>
+    <h2><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Education</h2>
     <h3>B.Tech in Computer Science &amp; Engineering</h3>
     <p>Shri Shankaracharya Technical Campus, Bhilai</p>
     <div class="meta">2019 to 2023, CGPA 8.0/10</div>
